@@ -23,16 +23,29 @@ class Solution {
         // for(int i=0;i<m;i++) Arrays.fill(vis[i],-1);
         // return f(vis,m,n,m-1,n-1);
 
-        int[][] vis=new int[m][n];
-        vis[0][0]=1;
-        for(int i=0;i<m;i++)
+        //3.Tabulation
+        // int[][] vis=new int[m][n];
+        // vis[0][0]=1;
+        // for(int i=0;i<m;i++)
+        // {
+        //     for(int j=0;j<n;j++)
+        //     {
+        //         if(i+1<m) vis[i+1][j]+=vis[i][j];
+        //         if(j+1<n) vis[i][j+1]+=vis[i][j];
+        //     }
+        // }
+        // return vis[m-1][n-1];
+
+        int[] dp=new int[n];
+        int l=1;
+        for(int j=0;j<m;j++)
         {
-            for(int j=0;j<n;j++)
+            for(int i=0;i<n;i++)
             {
-                if(i+1<m) vis[i+1][j]+=vis[i][j];
-                if(j+1<n) vis[i][j+1]+=vis[i][j];
+                if(i==0) dp[i]=1;
+                else dp[i]+=dp[i-1];
             }
         }
-        return vis[m-1][n-1];
+        return dp[n-1];
     }
 }
