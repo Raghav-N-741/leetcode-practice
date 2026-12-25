@@ -8,16 +8,31 @@ class Solution {
     // }
 
     //2.memoization
-    public int f(int[][] obs,int[][] vis,int m,int n,int i,int j)
-    {
-        if(i<0 || j<0 || obs[i][j]==1) return 0;
-        if(i==0 && j==0) return 1;
-        if(vis[i][j]!=-1) return vis[i][j];
-        return vis[i][j]=(f(obs,vis,m,n,i-1,j) + f(obs,vis,m,n,i,j-1) );
-    }
+    // public int f(int[][] obs,int[][] vis,int m,int n,int i,int j)
+    // {
+    //     if(i<0 || j<0 || obs[i][j]==1) return 0;
+    //     if(i==0 && j==0) return 1;
+    //     if(vis[i][j]!=-1) return vis[i][j];
+    //     return vis[i][j]=(f(obs,vis,m,n,i-1,j) + f(obs,vis,m,n,i,j-1) );
+    // }
     public int uniquePathsWithObstacles(int[][] obstacleGrid) {
+        // int[][] vis=new int[obstacleGrid.length][obstacleGrid[0].length];
+        // for(int i=0;i<obstacleGrid.length;i++) Arrays.fill(vis[i],-1);
+        // return f(obstacleGrid,vis,obstacleGrid.length,obstacleGrid[0].length,obstacleGrid.length-1,obstacleGrid[0].length-1);
+
+         //3.Tabulation
+        if(obstacleGrid[0][0]==1 || obstacleGrid[obstacleGrid.length-1][obstacleGrid[0].length-1]==1) return 0;
         int[][] vis=new int[obstacleGrid.length][obstacleGrid[0].length];
-        for(int i=0;i<obstacleGrid.length;i++) Arrays.fill(vis[i],-1);
-        return f(obstacleGrid,vis,obstacleGrid.length,obstacleGrid[0].length,obstacleGrid.length-1,obstacleGrid[0].length-1);
+        vis[0][0]=1;
+        for(int i=0;i<obstacleGrid.length;i++)
+        {
+            for(int j=0;j<obstacleGrid[0].length;j++)
+            {
+                if(i+1<obstacleGrid.length && obstacleGrid[i][j]==0) vis[i+1][j]+=vis[i][j];
+                if(j+1<obstacleGrid[0].length && obstacleGrid[i][j]==0) vis[i][j+1]+=vis[i][j];
+            }
+        }
+        return vis[obstacleGrid.length-1][obstacleGrid[0].length-1];
     }
+
 }
