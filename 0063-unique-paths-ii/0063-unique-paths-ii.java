@@ -40,20 +40,16 @@ class Solution {
         int[] d=new int[n];
         for(int i=0;i<m;i++)
         {
-            int[] t=new int[n];
             for(int j=0;j<n;j++)
             {
-                if(obstacleGrid[i][j]==1) t[j]=0;
-                else if(i==0 && j==0) t[j]=1;
+                if(obstacleGrid[i][j]==1) d[j]=0;
+                else if(i==0 && j==0) d[j]=1;
                 else
                 {
                     int x=0,y=0;
-                    if(i>0) x=d[j];
-                    if(j>0) y=t[j-1];
-                    t[j]=x+y;
+                    if(j>0) d[j]+=d[j-1];
                 }
             }
-            for(int j=0;j<n;j++) d[j]=t[j];
         }
         return d[n-1];
     }
