@@ -38,22 +38,47 @@ class Solution {
         // }
         // return r;
 
+        //3.Tabulation
+        // int m=triangle.size(),n=triangle.get(m-1).size();
+        // int[][] dp=new int[m][n];
+        // for(int i=0;i<m;i++) Arrays.fill(dp[i],Integer.MAX_VALUE);
+        // dp[0][0]=triangle.get(0).get(0);
+        // int r=Integer.MAX_VALUE;
+        // for(int i=0;i<n;i++)
+        // {
+        //     for(int j=0;j<=i;j++)
+        //     {
+        //         if(i!=n-1)
+        //         {
+        //             dp[i+1][j]=Math.min(dp[i+1][j],dp[i][j]+ triangle.get(i+1).get(j));
+        //             dp[i+1][j+1]=Math.min(dp[i+1][j+1],dp[i][j] + triangle.get(i+1).get(j+1));
+        //         }
+        //         else r=Math.min(r,dp[i][j]);
+        //     }
+        // }
+        // return r;
+
+        //4.Space optimization
         int m=triangle.size(),n=triangle.get(m-1).size();
-        int[][] dp=new int[m][n];
-        for(int i=0;i<m;i++) Arrays.fill(dp[i],Integer.MAX_VALUE);
-        dp[0][0]=triangle.get(0).get(0);
+        int[] dp=new int[n];
+        Arrays.fill(dp,Integer.MAX_VALUE);
+        dp[0]=triangle.get(0).get(0);
         int r=Integer.MAX_VALUE;
         for(int i=0;i<n;i++)
         {
+            int[] t=new int[n];
+            Arrays.fill(t,Integer.MAX_VALUE);
             for(int j=0;j<=i;j++)
             {
                 if(i!=n-1)
                 {
-                    dp[i+1][j]=Math.min(dp[i+1][j],dp[i][j]+ triangle.get(i+1).get(j));
-                    dp[i+1][j+1]=Math.min(dp[i+1][j+1],dp[i][j] + triangle.get(i+1).get(j+1));
+                    t[j]=Math.min(t[j],dp[j]+ triangle.get(i+1).get(j));
+                    t[j+1]=Math.min(t[j+1],dp[j] + triangle.get(i+1).get(j+1));
                 }
-                else r=Math.min(r,dp[i][j]);
+                else r=Math.min(r,dp[j]);
             }
+            Arrays.fill(dp,Integer.MAX_VALUE);
+            for(int j=0;j<n;j++) dp[j]=t[j];
         }
         return r;
     }
