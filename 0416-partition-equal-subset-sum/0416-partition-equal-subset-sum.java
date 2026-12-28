@@ -27,20 +27,41 @@ class Solution {
         // return f(nums.length-1,sum/2,nums,dp);
         // int sum=0;
 
+        //3.Tabulation
+        // int sum=0;
+        // for(int i=0;i<nums.length;i++) sum+=nums[i];
+        // if(sum%2==1) return false;
+        // boolean[][] dp=new boolean[nums.length][sum/2+1];
+        // for(int i=0;i<nums.length;i++) dp[i][0]=true;
+        // if(nums[0]<=sum/2) dp[0][nums[0]]=true;
+        // for(int i=1;i<nums.length;i++)
+        // {
+        //     for(int j=1;j<=sum/2;j++)
+        //     {
+        //         if(i-1>=0 && dp[i-1][j]) dp[i][j]=true;
+        //         if(i-1>=0 && nums[i]<=j && dp[i-1][j-nums[i]]) dp[i][j]=true;
+        //     }
+        // }
+        // return dp[nums.length-1][sum/2];/
+
+        //4.Space optimized
         int sum=0;
         for(int i=0;i<nums.length;i++) sum+=nums[i];
         if(sum%2==1) return false;
-        boolean[][] dp=new boolean[nums.length][sum/2+1];
-        for(int i=0;i<nums.length;i++) dp[i][0]=true;
-        if(nums[0]<=sum/2) dp[0][nums[0]]=true;
+        boolean[] dp=new boolean[sum/2+1];
+        dp[0]=true;
+        if(nums[0]<=sum/2) dp[nums[0]]=true;
         for(int i=1;i<nums.length;i++)
         {
+            boolean[] temp=new boolean[sum/2+1];
+            temp[0]=true;
             for(int j=1;j<=sum/2;j++)
             {
-                if(i-1>=0 && dp[i-1][j]) dp[i][j]=true;
-                if(i-1>=0 && nums[i]<=j && dp[i-1][j-nums[i]]) dp[i][j]=true;
+                if(dp[j]) temp[j]=true;
+                if(nums[i]<=j && dp[j-nums[i]]) temp[j]=true;
             }
+            dp=Arrays.copyOf(temp,sum/2+1);
         }
-        return dp[nums.length-1][sum/2];
+        return dp[sum/2];
     }
 }
