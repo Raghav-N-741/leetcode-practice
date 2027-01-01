@@ -37,22 +37,41 @@ class Solution {
         // int r=f(coins.length-1,amount,coins,dp);
         // return r==Integer.MAX_VALUE ? -1 : r;
 
-        int[][] dp=new int[coins.length][amount+1];
+        // int[][] dp=new int[coins.length][amount+1];
+        // for(int i=0;i<coins.length;i++)
+        // {
+        //     for(int j=0;j<=amount;j++)
+        //     {
+        //         if(j==0) dp[i][j]=0;
+        //         else
+        //         {
+        //             int x=Integer.MAX_VALUE;
+        //             int y=Integer.MAX_VALUE;
+        //             if(j>=coins[i] && dp[i][j-coins[i]]!=Integer.MAX_VALUE) x=dp[i][j-coins[i]] + 1;
+        //             if(i-1>=0 && dp[i-1][j]!=Integer.MAX_VALUE) y=dp[i-1][j];
+        //             dp[i][j]=Math.min(x,y);
+        //         }
+        //     }
+        // }
+        // return dp[coins.length-1][amount]==Integer.MAX_VALUE ? -1 : dp[coins.length-1][amount];
+
+        //4.Space optimized to a single array
+        int[] prev=new int[amount+1];
         for(int i=0;i<coins.length;i++)
         {
             for(int j=0;j<=amount;j++)
             {
-                if(j==0) dp[i][j]=0;
+                if(j==0) prev[j]=0;
                 else
                 {
                     int x=Integer.MAX_VALUE;
                     int y=Integer.MAX_VALUE;
-                    if(j>=coins[i] && dp[i][j-coins[i]]!=Integer.MAX_VALUE) x=dp[i][j-coins[i]] + 1;
-                    if(i-1>=0 && dp[i-1][j]!=Integer.MAX_VALUE) y=dp[i-1][j];
-                    dp[i][j]=Math.min(x,y);
+                    if(j>=coins[i] && prev[j-coins[i]]!=Integer.MAX_VALUE) x=prev[j-coins[i]] + 1;
+                    if(i-1>=0 && prev[j]!=Integer.MAX_VALUE) y=prev[j];
+                    prev[j]=Math.min(x,y);
                 }
             }
         }
-        return dp[coins.length-1][amount]==Integer.MAX_VALUE ? -1 : dp[coins.length-1][amount];
+        return prev[amount]==Integer.MAX_VALUE ? -1 : prev[amount];
     }
 }
