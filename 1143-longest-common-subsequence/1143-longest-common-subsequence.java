@@ -20,11 +20,14 @@ class Solution {
             return 0;
         }
         if(dp[i][j]!=-1) return dp[i][j];
-        int a=f(i-1,j,t1,t2,dp);
-        int b=f(i,j-1,t1,t2,dp);
-        int c=f(i-1,j-1,t1,t2,dp);
-        int d=0;
+        int a=0,b=0,c=0,d=0;
         if(t1.charAt(i)==t2.charAt(j)) d=1 + f(i-1,j-1,t1,t2,dp);
+        else
+        {
+            a=f(i-1,j,t1,t2,dp);
+            b=f(i,j-1,t1,t2,dp);
+            c=f(i-1,j-1,t1,t2,dp);
+        }
         return dp[i][j]=Math.max(Math.max(a,b),Math.max(c,d));
 
     }
