@@ -1,7 +1,6 @@
 class Solution {
     // public int f(int i,int amount,int[] coins)
     // {
-    //     if(amount==0) return 1;
     //     if(i==0)
     //     {
     //         if(amount%coins[0]==0) return 1;
@@ -15,7 +14,6 @@ class Solution {
 
     // public int f(int i,int amount,int[] coins,int[][] dp)
     // {
-    //     if(amount==0) return 1;
     //     if(i==0)
     //     {
     //         if(amount%coins[0]==0) return 1;
@@ -37,7 +35,7 @@ class Solution {
 
         int[][] dp=new int[coins.length][amount+1];
         //if coins[0]=0 is possible then we should check that and make the ans for that is 2 but since it is money it is not possible
-        for(int i=0;i<coins.length;i++) dp[i][0]=1;
+        dp[0][0]=1;
         for(int j=coins[0];j<=amount;j+=coins[0]) dp[0][j]=1;
         for(int i=1;i<coins.length;i++)
         {
